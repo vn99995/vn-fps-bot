@@ -1,4 +1,5 @@
 require('dotenv').config();
+const PORT = process.env.PORT || 3000;
 const { Client, GatewayIntentBits, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
 const express = require('express');
 const fetch = require('node-fetch');
@@ -20,7 +21,7 @@ const client = new Client({
 const VERIFY_CHANNEL_ID = '1497283719730298990';
 const CLIENT_ID = process.env.CLIENT_ID;
 const CLIENT_SECRET = process.env.CLIENT_SECRET;
-const REDIRECT_URI = 'http://localhost:3000/auth/discord/callback';
+const REDIRECT_URI = process.env.REDIRECT_URI || 'http://localhost:3000/auth/discord/callback';
 
 const pendingVerifications = new Map();
 
@@ -251,5 +252,5 @@ app.get('/auth/discord/callback', async (req, res) => {
     }
 });
 
-app.listen(3000, () => console.log(`🌐 Servidor rodando em http://localhost:3000`));
+app.listen(PORT, () => console.log(`🌐 Servidor rodando na porta ${PORT}`));
 client.login(process.env.DISCORD_TOKEN);
